@@ -13,19 +13,19 @@ providers:
       - z-ai/glm-5.3
       - z-ai/glm-5.3-flash
       - qwen/qwen3.8-27b
-      - qwen/qwen3.8-flash
+      - shikanime/auto
   shikanime-openai:
     api: https://inference.i.shikanime.studio/v1
     transport: chat_completions
     key_env: SKS_API_KEY
     session_affinity_header: x-sks-session-id
-    default_model: qwen/qwen3.8-flash
+    default_model: shikanime/auto
     models:
-      - qwen/qwen3.8-flash
+      - shikanime/auto
       - qwen/qwen3.8-27b
 fallback_providers:
   - provider: custom:shikanime-anthropic
-    model: qwen/qwen3.8-flash
+    model: shikanime/auto
     api_mode: anthropic_messages
   - provider: custom:shikanime-anthropic
     model: deepseek/deepseek-flash-latest
