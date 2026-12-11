@@ -41,8 +41,8 @@
         api: openai-completions
         baseURL: https://inference.i.shikanime.studio/v1
         models:
-          - id: qwen/qwen3.8-flash
-            name: "Qwen: Qwen3.8 Flash"
+          - id: shikanime/auto
+            name: "Shikanime: Auto"
             contextWindow: 1048576
           - id: z-ai/glm-5.3-flash
             name: "Z.ai: GLM 5.3 Flash"
@@ -93,7 +93,7 @@
     enabled: true
     allowedModels:
       - provider: inference
-        model: qwen/qwen3.8-flash
+        model: shikanime/auto
       - provider: inference
         model: z-ai/glm-5.3-flash
       - provider: inference
