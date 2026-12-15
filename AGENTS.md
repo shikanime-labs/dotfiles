@@ -59,6 +59,15 @@ Never commit secret values or private key material (age key, SSH private
 keys, GPG private keys). `hermes_env` comes from runtime extra-vars or
 ansible-vault.
 
+## Known limitations
+
+- ishtar (Windows) cannot run the Hermes Matrix gateway. The gateway drops
+  the Matrix platform on `win32` because `python-olm` has no Windows wheel
+  (upstream `NousResearch/hermes-agent#134771`); the config is correct and
+  nothing in this repo can enable it. The limitation is accepted and
+  documented rather than worked around, so it is not re-attempted from here
+  (shikanime-labs/dotfiles#13).
+
 ## Environment
 
 This repository ships a `.envrc` for direnv. Run `direnv allow` once after
