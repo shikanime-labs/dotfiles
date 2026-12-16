@@ -35,20 +35,27 @@ GitHub PRs:
 
 - Branch off `main`: `feat/…`, `fix/…`, or `<owner>/<short-desc>` when a
   repo ruleset constrains naming.
+
 - Push to `origin`, then:
+
   ```sh
   gh pr create --repo shikanime-labs/dotfiles \
     --head shikanime-labs:<branch> --base main
   ```
+
 - Keep one logical change per PR.
+
 - `main` requires **signed commits** (ruleset `required_signatures`). Sign with
   an SSH or GPG key registered as a GitHub signing key:
+
   ```sh
   git config gpg.format ssh
   git config user.signingkey ~/.ssh/id_ed25519.pub
   git config gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
   ```
+
 - Close the PR deliberately after merge; do not rely on auto-close keywords.
+
 - Bot PRs: the reviewer takes the lead — the bot author never acts on
   review comments, so apply the verdict at review time (merge clean PRs,
   fix or close broken ones) instead of commenting and waiting.

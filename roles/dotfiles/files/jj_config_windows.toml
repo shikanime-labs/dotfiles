@@ -29,7 +29,14 @@ editor = "hx"
 
 [aliases]
 prune = ["abandon", "nulls()", "conflicts()"]
-restack = ["rebase", "--onto", "trunk()", "--source", "roots(trunk()..) & mutable()", "--simplify-parents"]
+restack = [
+  "rebase",
+  "--onto",
+  "trunk()",
+  "--source",
+  "roots(trunk()..) & mutable()",
+  "--simplify-parents",
+]
 stack = ["rebase", "--after", "trunk()", "--before", "closest_merge(@)"]
 stage = ["stack", "-r", "closest_merge(@)+:: ~ empty()"]
 fetch = ["git", "fetch", "--all-remotes"]

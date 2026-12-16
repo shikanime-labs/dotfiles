@@ -1,4 +1,3 @@
----
 dotfiles_templates_extra:
   - src: zshrc.j2
     dest: ~/.zshrc
