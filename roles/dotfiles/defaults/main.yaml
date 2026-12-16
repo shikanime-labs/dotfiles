@@ -1,4 +1,3 @@
----
 dotfiles_files:
   - src: claude/settings.json
     dest: ~/.claude/settings.json
@@ -18,7 +17,6 @@ dotfiles_files:
     dest: ~/.hermes/config.yaml
   - src: "soul-{{ hermes_soul_operator }}.md"
     dest: ~/.hermes/SOUL.md
-
 dotfiles_templates:
   - src: hermes_env.j2
     dest: ~/.hermes/.env

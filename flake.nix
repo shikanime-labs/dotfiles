@@ -86,9 +86,7 @@
               ];
             };
           };
-          packages = with pkgs; [
-            chezmoi
-          ];
+          packages = with pkgs; [ chezmoi ];
         };
       };
       systems = [

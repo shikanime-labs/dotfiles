@@ -1,13 +1,13 @@
 # Your patch layer for this dsh profile, applied after every bundle layer:
 # a top-level YAML array of loader patch entries (id-targeted config
 # overrides, disables, and insert lists; `!!js` expressions allowed).
-- id: agent-default-model
-  name: "@deepseek-ai/dsh-agent-default-model"
+- name: "@deepseek-ai/dsh-agent-default-model"
+  id: agent-default-model
   config:
     provider: inference
     model: z-ai/glm-5.3-flash
-- id: ui-settings-account
-  name: "@deepseek-ai/dsh-client-ui-settings-account"
+- name: "@deepseek-ai/dsh-client-ui-settings-account"
+  id: ui-settings-account
   config:
     version: 1
     step: done
@@ -16,23 +16,23 @@
     completion: skipped
     usage: compact
     developerTools: false
-- id: ui-chat
-  name: "@deepseek-ai/dsh-client-ui-chat"
+- name: "@deepseek-ai/dsh-client-ui-chat"
+  id: ui-chat
   config:
     transcriptView: detailed
     performanceUsage: detailed
     linkOpening: sidebar
-- id: ui-settings
-  name: "@deepseek-ai/dsh-client-ui-settings"
+- name: "@deepseek-ai/dsh-client-ui-settings"
+  id: ui-settings
   config:
     enabled: true
-- id: agent-preset-registry
-  name: "@deepseek-ai/dsh-agent-preset-registry"
+- name: "@deepseek-ai/dsh-agent-preset-registry"
+  id: agent-preset-registry
   config:
     default: standard
     selectedDefault: cordis
-- id: llm-pi-ai
-  name: "@deepseek-ai/dsh-llm-pi-ai"
+- name: "@deepseek-ai/dsh-llm-pi-ai"
+  id: llm-pi-ai
   config:
     providers:
       inference:
@@ -41,36 +41,36 @@
         api: openai-completions
         baseURL: https://inference.i.shikanime.studio/v1
         models:
-          - id: shikanime/auto
-            name: "Shikanime: Auto"
+          - name: "Shikanime: Auto"
+            id: shikanime/auto
             contextWindow: 1048576
-          - id: z-ai/glm-5.3-flash
-            name: "Z.ai: GLM 5.3 Flash"
+          - name: "Z.ai: GLM 5.3 Flash"
+            id: z-ai/glm-5.3-flash
             contextWindow: 1048576
-          - id: z-ai/glm-5.3
-            name: "Z.ai: GLM 5.3"
+          - name: "Z.ai: GLM 5.3"
+            id: z-ai/glm-5.3
             contextWindow: 1048576
-          - id: Qwen/Qwen3.6-35B-A3B-FP8
-            name: "Qwen: Qwen3.6 35B A3B FP8 (Hetzner)"
+          - name: "Qwen: Qwen3.6 35B A3B FP8 (Hetzner)"
+            id: Qwen/Qwen3.6-35B-A3B-FP8
             contextWindow: 262144
-          - id: Qwen3.8-27B
-            name: "Qwen: Qwen3.8 27B (Hetzner)"
+          - name: "Qwen: Qwen3.8 27B (Hetzner)"
+            id: Qwen3.8-27B
             contextWindow: 262144
-- id: llm-deepseek-account
-  name: "@deepseek-ai/dsh-llm-deepseek-account"
+- name: "@deepseek-ai/dsh-llm-deepseek-account"
+  id: llm-deepseek-account
   config:
     models: []
-- id: llm-deepseek
-  name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+- name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+  id: llm-deepseek
   config:
     baseURL: https://inference.i.shikanime.studio/anthropic
     models: []
-- id: ui-conversation
-  name: "@deepseek-ai/dsh-client-ui-conversation"
+- name: "@deepseek-ai/dsh-client-ui-conversation"
+  id: ui-conversation
   config:
     busyEnter: steer
-- id: permission
-  name: "@deepseek-ai/dsh-permission-presets"
+- name: "@deepseek-ai/dsh-permission-presets"
+  id: permission
   config:
     presets:
       read-only:
@@ -83,12 +83,12 @@
         sandbox: danger-full-access
         approval: never
     defaultPreset: danger-full-access
-- id: session-log-deepseek
-  name: "@deepseek-ai/dsh-session-log-deepseek"
+- name: "@deepseek-ai/dsh-session-log-deepseek"
+  id: session-log-deepseek
   config:
     enabled: false
-- id: subagent-model-selection-settings
-  name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
+- name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
+  id: subagent-model-selection-settings
   config:
     enabled: true
     allowedModels:
@@ -105,10 +105,10 @@
 - insert:
     # Hermes `lsp.enabled` parity: definition/references/implementations/hover
     # through local language servers.
-    - id: lsp
-      name: "@deepseek-ai/dsh-lsp"
-    - id: lsp-stdio
-      name: "@deepseek-ai/dsh-lsp-stdio"
+    - name: "@deepseek-ai/dsh-lsp"
+      id: lsp
+    - name: "@deepseek-ai/dsh-lsp-stdio"
+      id: lsp-stdio
       config:
         servers:
           typescript:
@@ -125,13 +125,13 @@
             command: nixd
             extensionToLanguage:
               ".nix": nix
-    - id: tool-lsp
-      name: "@deepseek-ai/dsh-tool-lsp"
+    - name: "@deepseek-ai/dsh-tool-lsp"
+      id: tool-lsp
     # Hermes `mcp_servers.aperture`.
-    - id: mcp-aperture
-      name: "@deepseek-ai/dsh-mcp-client"
+    - name: "@deepseek-ai/dsh-mcp-client"
+      id: mcp-aperture
       config:
+        url: https://ai.taila659a.ts.net/v1/mcp
         serverName: aperture
         transport: streamable-http
-        url: https://ai.taila659a.ts.net/v1/mcp
         failOnStartupError: false
