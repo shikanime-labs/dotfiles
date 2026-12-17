@@ -6,4 +6,60 @@ dotfiles_hermes_profile_distributions: [coder, designer, reviewer]
 dotfiles_hermes_profile_skills_external_dirs:
   - "{{ dotfiles_hermes_profile_catalog_dir }}/skills"
 dotfiles_hermes_profile_stignore: "{{ ansible_facts.env.HOME }}/.hermes/profiles/.stignore"
-dotfiles_hermes_root_config_in_place: true
+dotfiles_hermes_root_config_overlay:
+  providers:
+    shikanime-anthropic:
+      models:
+        - z-ai/glm-5.3
+        - z-ai/glm-5.3-flash
+        - qwen/qwen3.8-27b
+        - qwen/qwen3.8-flash
+    shikanime-openai:
+      default_model: qwen/qwen3.8-flash
+      models:
+        - qwen/qwen3.8-flash
+        - qwen/qwen3.8-27b
+  fallback_providers:
+    - api_mode: anthropic_messages
+      model: qwen/qwen3.8-flash
+      provider: custom:shikanime-anthropic
+    - api_mode: anthropic_messages
+      model: deepseek/deepseek-v4.1
+      provider: custom:shikanime-anthropic
+  terminal:
+    cwd: /Users/shikanimedeva
+  moa:
+    presets:
+      broad:
+        reference_models:
+          - model: deepseek/deepseek-v4.1-flash
+            provider: shikanime-openai
+          - model: z-ai/glm-5.3
+            provider: shikanime-anthropic
+          - model: openai/gpt-6-luna
+            provider: shikanime-openai
+      default:
+        reference_models:
+          - model: z-ai/glm-5.3
+            provider: shikanime-anthropic
+          - model: deepseek/deepseek-v4.1-flash
+            provider: shikanime-openai
+          - model: openai/gpt-6-luna
+            provider: shikanime-openai
+  lsp:
+    servers:
+      powershell:
+        command:
+          - /nix/store/q30awp4q13y02hzgrpqkkw8sn50hw46h-powershell-editor-services-4.7.0/lib/powershell-editor-services
+  a2a_agents:
+    nishir:
+      url: https://nishir.taila659a.ts.net:9900
+      auth:
+        type: bearer
+        token: ${env:A2A_OWN_TOKEN}
+      capabilities:
+        - command
+        - workstation
+  bot_peers:
+    nishir:
+      url: https://nishir.taila659a.ts.net:8642

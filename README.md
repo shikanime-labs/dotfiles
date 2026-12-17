@@ -17,11 +17,12 @@ committed.
 - `inventory/hosts.yaml` -- workstations grouped by OS (darwin / linux /
   windows)
 - `inventory/group_vars/`, `inventory/host_vars/` -- per-OS file lists and
-  per-host values (soul operator)
+  per-host values (soul operator, Hermes root-config overlay)
 - `roles/dotfiles/files/` -- verbatim dotfiles
   - `ssh_config` -- public SSH host aliases for `shikanime-labs/machines`
   - `git-ignore` -- global git ignore
-  - `hermes_config.yaml` -- full hermes config (no secrets)
+  - `hermes_config.yaml` -- the shared Hermes root config (no secrets;
+    host-local keys come from `dotfiles_hermes_root_config_overlay`)
   - `soul-<host>.md` -- host-specific SOUL
   - `jj_config_windows.toml` -- Windows jj config (AppData path)
 - `roles/dotfiles/templates/` -- Jinja2 templates
@@ -89,20 +90,36 @@ a marked block there covering the payload (`SOUL.md`, `config.yaml`,
 host-local paths and the manifest an absolute source, and neither may
 replicate.
 
-`dotfiles_hermes_root_config_in_place` marks a host whose
-`~/.hermes/config.yaml` carries keys the repository's `hermes_config.yaml`
-does not declare (kaltashar: A2A agents and peers, gateway multiplexing,
-a newer `_config_version`). The role then leaves that file alone instead
-of copying `hermes_config.yaml` over it, and sets only `model.default` in
-place, to the value `hermes_config.yaml` declares, so the default profile
-still follows the fleet's default model.
+`dotfiles_hermes_root_config_overlay` (defaults to `{}`; host_vars set it)
+is the part of `~/.hermes/config.yaml` that belongs to one host only. The
+role renders the file from the repository's `hermes_config.yaml` with that
+mapping merged in recursively (a list replaces the shared list), so the
+shared file stays free of host-local keys and every host is converged the
+same way.
+
+kaltashar's overlay holds its A2A agent and peer entries (the bearer token
+stays an `${env:...}` reference that `hermes_env` resolves), the nix-store
+path of its PowerShell language server, its terminal working directory and
+the models its fallback, mixture-of-agents and provider entries run; the
+shared file still declares the older alias names on those paths.
+
+The shared file mirrors kaltashar's config (hermes config version 51).
+telsha runs a newer hermes with a provider setup of its own that is not
+declared here yet, so leave its root config alone until its overlay
+exists.
+
+Rendering writes the file anew, so its layout differs from what hermes
+itself writes: the next hermes save restyles it and the next converge
+reports a change again. That is layout only; compare content.
 
 | Host      | Profiles                  |
 | --------- | ------------------------- |
 | kaltashar | coder, designer, reviewer |
 
 Converge only this part with `ansible-playbook playbooks/dotfiles.yaml
---limit <host> --tags hermes_profiles`.
+--limit <host> --tags hermes_profiles`. The root config has its own tag:
+`--tags hermes_root_config` renders `~/.hermes/config.yaml` alone, without
+the `hermes_env` secrets the untagged `.env` template needs.
 
 ## Hermes secrets (env-vars)
 
