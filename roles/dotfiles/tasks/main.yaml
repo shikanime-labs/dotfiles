@@ -1,6 +1,5 @@
 - name: Install static dotfiles
   loop: "{{ dotfiles_files + (dotfiles_files_extra | default([])) }}"
-  when: item.src != "hermes_config.yaml" or not dotfiles_hermes_root_config_in_place
   ansible.builtin.copy:
     src: "{{ item.src }}"
     dest: "{{ item.dest }}"
@@ -8,6 +7,14 @@
     backup: true
   loop_control:
     label: "{{ item.dest }}"
+- name: Render the Hermes root config
+  when: dotfiles_hermes_root_config_managed | default(false)
+  ansible.builtin.copy:
+    content: >-
+      {{ (lookup('ansible.builtin.file', 'hermes_config.yaml') | from_yaml | combine(dotfiles_hermes_root_config_overlay | default({}), recursive=True) | to_nice_yaml(sort_keys=False, indent=2, explicit_start=True)) }}
+    dest: ~/.hermes/config.yaml
+    backup: true
+  tags: [hermes_root_config]
 - name: Render dotfile templates
   loop: "{{ dotfiles_templates + (dotfiles_templates_extra | default([])) }}"
   ansible.builtin.template:
@@ -21,32 +28,3 @@
   ansible.builtin.import_tasks: hermes_profiles.yaml
   when: dotfiles_hermes_profile_distributions | length > 0
   tags: [hermes_profiles]
-- name: Read the declared default model
-  when: dotfiles_hermes_root_config_in_place
-  tags: [hermes_profiles]
-  ansible.builtin.set_fact:
-    dotfiles_hermes_default_model: "{{ (lookup('ansible.builtin.file', 'hermes_config.yaml') | from_yaml).model.default }}"
-- name: Read the live default model
-  when: dotfiles_hermes_root_config_in_place
-  register: dotfiles_hermes_default_model_live
-  changed_when: false
-  failed_when: false
-  check_mode: false
-  tags: [hermes_profiles]
-  ansible.builtin.command:
-    argv:
-      - "{{ dotfiles_hermes_cli }}"
-      - config
-      - get
-      - model.default
-- name: Point the default profile at the declared default model
-  when: dotfiles_hermes_root_config_in_place and dotfiles_hermes_default_model_live.stdout | trim != dotfiles_hermes_default_model
-  changed_when: true
-  tags: [hermes_profiles]
-  ansible.builtin.command:
-    argv:
-      - "{{ dotfiles_hermes_cli }}"
-      - config
-      - set
-      - model.default
-      - "{{ dotfiles_hermes_default_model }}"
