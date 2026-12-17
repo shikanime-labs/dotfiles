@@ -32,3 +32,4 @@ dotfiles_hermes_profile_skills_external_dirs: []
 dotfiles_hermes_profile_stignore: ""
 dotfiles_hermes_cli: hermes
 dotfiles_hermes_root_config_overlay: {}
+dotfiles_hermes_root_config_managed: false

@@ -6,6 +6,7 @@ dotfiles_hermes_profile_distributions: [coder, designer, reviewer]
 dotfiles_hermes_profile_skills_external_dirs:
   - "{{ dotfiles_hermes_profile_catalog_dir }}/skills"
 dotfiles_hermes_profile_stignore: "{{ ansible_facts.env.HOME }}/.hermes/profiles/.stignore"
+dotfiles_hermes_root_config_managed: true
 dotfiles_hermes_root_config_overlay:
   providers:
     shikanime-anthropic:
