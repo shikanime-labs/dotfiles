@@ -28,11 +28,11 @@
     dotfiles_hermes_default_model: "{{ (lookup('ansible.builtin.file', 'hermes_config.yaml') | from_yaml).model.default }}"
 - name: Read the live default model
   when: dotfiles_hermes_root_config_in_place
-  tags: [hermes_profiles]
   register: dotfiles_hermes_default_model_live
   changed_when: false
   failed_when: false
   check_mode: false
+  tags: [hermes_profiles]
   ansible.builtin.command:
     argv:
       - "{{ dotfiles_hermes_cli }}"
@@ -41,8 +41,8 @@
       - model.default
 - name: Point the default profile at the declared default model
   when: dotfiles_hermes_root_config_in_place and dotfiles_hermes_default_model_live.stdout | trim != dotfiles_hermes_default_model
-  tags: [hermes_profiles]
   changed_when: true
+  tags: [hermes_profiles]
   ansible.builtin.command:
     argv:
       - "{{ dotfiles_hermes_cli }}"
