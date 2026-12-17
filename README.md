@@ -62,6 +62,48 @@ The split follows zsh's own execution model, not a preference:
 Keeping login-only setup out of `.zshrc` avoids duplicate PATH entries.
 `bash_profile.j2` mirrors the `zprofile.j2` role for bash login shells.
 
+## Hermes profile distributions
+
+`dotfiles_hermes_profile_distributions` (host_vars) lists the catalog
+profiles a host installs from
+<https://github.com/shikanime-labs/skills>. The role pins the catalog at
+`dotfiles_hermes_profile_catalog_version` under
+`dotfiles_hermes_profile_catalog_dir`, runs
+`hermes profile install --force` when a profile has no `distribution.yaml`
+or its recorded version or source no longer matches the pinned catalog,
+and renders each profile's `config.yaml` from the fleet baseline
+(`roles/dotfiles/templates/hermes_profiles/<name>.config.yaml.j2`, the
+mapping `modules/home/ai.nix` in shikanime-labs/machines declares). The
+catalog directory is per revision, so moving the pin records a new source
+and reinstalls every listed profile. `skills.external_dirs` is the one
+host-local value: kaltashar points it at the pinned catalog's `skills/`
+tree, because a named profile does not see `~/.hermes/skills`. On a git
+install the CLI is `~/.local/bin/hermes`, which is not on a non-login
+PATH, so the host sets `dotfiles_hermes_cli` to that path.
+
+`~/.hermes/profiles` is a Syncthing folder on kaltashar, and Syncthing
+applies ignore patterns only from the folder root. When
+`dotfiles_hermes_profile_stignore` names that `.stignore`, the role keeps
+a marked block there covering the payload (`SOUL.md`, `config.yaml`,
+`distribution.yaml`) of each listed profile: the rendered config carries
+host-local paths and the manifest an absolute source, and neither may
+replicate.
+
+`dotfiles_hermes_root_config_in_place` marks a host whose
+`~/.hermes/config.yaml` carries keys the repository's `hermes_config.yaml`
+does not declare (kaltashar: A2A agents and peers, gateway multiplexing,
+a newer `_config_version`). The role then leaves that file alone instead
+of copying `hermes_config.yaml` over it, and sets only `model.default` in
+place, to the value `hermes_config.yaml` declares, so the default profile
+still follows the fleet's default model.
+
+| Host      | Profiles                  |
+| --------- | ------------------------- |
+| kaltashar | coder, designer, reviewer |
+
+Converge only this part with `ansible-playbook playbooks/dotfiles.yaml
+--limit <host> --tags hermes_profiles`.
+
 ## Hermes secrets (env-vars)
 
 Hermes Agent secrets are injected via `hermes_env.j2` from the `hermes_env`

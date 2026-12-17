@@ -1,0 +1,105 @@
+- name: Pin the profile catalog
+  ansible.builtin.git:
+    version: "{{ dotfiles_hermes_profile_catalog_version }}"
+    repo: "{{ dotfiles_hermes_profile_catalog_repo }}"
+    dest: "{{ dotfiles_hermes_profile_catalog_dir }}"
+- name: Create the profile directories
+  loop: "{{ dotfiles_hermes_profile_distributions }}"
+  ansible.builtin.file:
+    path: "{{ ansible_facts.env.HOME }}/.hermes/profiles/{{ item }}"
+    state: directory
+    mode: "0700"
+  loop_control:
+    label: "{{ item }}"
+- name: Read the installed profile manifests
+  loop: "{{ dotfiles_hermes_profile_distributions }}"
+  register: dotfiles_hermes_manifests_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  loop_control:
+    label: "{{ item }}"
+  ansible.builtin.command:
+    argv:
+      - cat
+      - "{{ ansible_facts.env.HOME }}/.hermes/profiles/{{ item }}/distribution.yaml"
+- name: Read the catalog profile manifests
+  loop: "{{ dotfiles_hermes_profile_distributions }}"
+  register: dotfiles_hermes_manifests_catalog
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  loop_control:
+    label: "{{ item }}"
+  ansible.builtin.command:
+    argv:
+      - cat
+      - "{{ dotfiles_hermes_profile_catalog_dir }}/profiles/{{ item }}/distribution.yaml"
+- name: Install the catalog profile distributions
+  when: installed.version | default(none) != expected.version | default(none) or installed.source | default(none) != source
+  changed_when: true
+  loop: "{{ dotfiles_hermes_manifests_installed.results }}"
+  vars:
+    source: "{{ dotfiles_hermes_profile_catalog_dir }}/profiles/{{ item.item }}"
+    catalog: "{{ dotfiles_hermes_manifests_catalog.results[dotfiles_hermes_manifest_index] }}"
+    installed: "{{ item.stdout | from_yaml if item.rc == 0 else {} }}"
+    expected: "{{ catalog.stdout | from_yaml if catalog.rc == 0 else {} }}"
+  loop_control:
+    label: "{{ item.item }}"
+    index_var: dotfiles_hermes_manifest_index
+  ansible.builtin.command:
+    argv:
+      - "{{ dotfiles_hermes_cli }}"
+      - profile
+      - install
+      - "{{ source }}"
+      - --force
+      - --yes
+- name: Render the profile configs
+  loop: "{{ dotfiles_hermes_profile_distributions }}"
+  ansible.builtin.template:
+    src: "hermes_profiles/{{ item }}.config.yaml.j2"
+    dest: "{{ ansible_facts.env.HOME }}/.hermes/profiles/{{ item }}/config.yaml"
+    mode: "0644"
+    backup: true
+  loop_control:
+    label: "{{ item }}"
+- name: Keep the distribution payload out of profile sync
+  when: dotfiles_hermes_profile_stignore | length > 0
+  ansible.builtin.blockinfile:
+    path: "{{ dotfiles_hermes_profile_stignore }}"
+    marker: "// {mark} dotfiles: hermes profile distributions"
+    block: |-
+      {%- for profile in dotfiles_hermes_profile_distributions %}
+      /{{ profile }}/SOUL.md
+      /{{ profile }}/config.yaml
+      /{{ profile }}/distribution.yaml
+      {% endfor %}
+    state: present
+    backup: true
+- name: Read the declared default model
+  when: dotfiles_hermes_root_config_in_place
+  ansible.builtin.set_fact:
+    dotfiles_hermes_default_model: "{{ (lookup('ansible.builtin.file', 'hermes_config.yaml') | from_yaml).model.default }}"
+- name: Read the live default model
+  when: dotfiles_hermes_root_config_in_place
+  register: dotfiles_hermes_default_model_live
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  ansible.builtin.command:
+    argv:
+      - "{{ dotfiles_hermes_cli }}"
+      - config
+      - get
+      - model.default
+- name: Point the default profile at the declared default model
+  when: dotfiles_hermes_root_config_in_place and dotfiles_hermes_default_model_live.stdout | trim != dotfiles_hermes_default_model
+  changed_when: true
+  ansible.builtin.command:
+    argv:
+      - "{{ dotfiles_hermes_cli }}"
+      - config
+      - set
+      - model.default
+      - "{{ dotfiles_hermes_default_model }}"

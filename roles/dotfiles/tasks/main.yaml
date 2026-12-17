@@ -1,5 +1,6 @@
 - name: Install static dotfiles
   loop: "{{ dotfiles_files + (dotfiles_files_extra | default([])) }}"
+  when: item.src != "hermes_config.yaml" or not dotfiles_hermes_root_config_in_place
   ansible.builtin.copy:
     src: "{{ item.src }}"
     dest: "{{ item.dest }}"
@@ -16,3 +17,7 @@
     backup: true
   loop_control:
     label: "{{ item.dest }}"
+- name: Install the catalog profile distributions
+  ansible.builtin.import_tasks: hermes_profiles.yaml
+  when: dotfiles_hermes_profile_distributions | length > 0
+  tags: [hermes_profiles]

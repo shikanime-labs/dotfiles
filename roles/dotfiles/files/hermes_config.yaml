@@ -1,5 +1,5 @@
 model:
-  default: z-ai/glm-5.3
+  default: shikanime/auto
   provider: custom:shikanime-anthropic
   base_url: https://inference.i.shikanime.studio/anthropic
 providers:
