@@ -26,3 +26,11 @@ dotfiles_templates:
     mode: "0600"
   - src: gitconfig.j2
     dest: ~/.gitconfig
+dotfiles_hermes_profile_distributions: []
+dotfiles_hermes_profile_catalog_repo: https://github.com/shikanime-labs/skills
+dotfiles_hermes_profile_catalog_version: abea32007134b3201c8a4c3c5d5e255a0a533a69
+dotfiles_hermes_profile_catalog_dir: "{{ ansible_facts.env.HOME }}/.cache/hermes/dotfiles/skills-{{ dotfiles_hermes_profile_catalog_version[:12] }}"
+dotfiles_hermes_profile_skills_external_dirs: []
+dotfiles_hermes_profile_stignore: ""
+dotfiles_hermes_cli: hermes
+dotfiles_hermes_root_config_in_place: false
