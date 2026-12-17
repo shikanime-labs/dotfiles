@@ -224,12 +224,7 @@ auxiliary:
     timeout: 600
     extra_body: {}
 display:
-  bell_on_complete: true
   bell_on_prompt: true
-  busy_input_mode: steer
-  show_cost: true
-  show_reasoning: true
-  streaming: true
   compact: false
   personality: kawaii
   resume_display: full
