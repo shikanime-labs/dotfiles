@@ -5,7 +5,7 @@
   id: agent-default-model
   config:
     provider: inference
-    model: z-ai/glm-5.3-flash
+    model: z-ai/glm-flash-latest
 - name: "@deepseek-ai/dsh-client-ui-settings-account"
   id: ui-settings-account
   config:
@@ -45,10 +45,10 @@
             id: shikanime/auto
             contextWindow: 1048576
           - name: "Z.ai: GLM 5.3 Flash"
-            id: z-ai/glm-5.3-flash
+            id: z-ai/glm-flash-latest
             contextWindow: 1048576
           - name: "Z.ai: GLM 5.3"
-            id: z-ai/glm-5.3
+            id: z-ai/glm-latest
             contextWindow: 1048576
           - name: "Qwen: Qwen3.6 35B A3B FP8 (Hetzner)"
             id: Qwen/Qwen3.6-35B-A3B-FP8
@@ -95,9 +95,9 @@
       - provider: inference
         model: shikanime/auto
       - provider: inference
-        model: z-ai/glm-5.3-flash
+        model: z-ai/glm-flash-latest
       - provider: inference
-        model: z-ai/glm-5.3
+        model: z-ai/glm-latest
 - id: skill-filesystem
   disabled: false
 - id: github-tools
