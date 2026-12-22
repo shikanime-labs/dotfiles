@@ -11,8 +11,8 @@ dotfiles_hermes_root_config_overlay:
   providers:
     shikanime-anthropic:
       models:
-        - z-ai/glm-5.3
-        - z-ai/glm-5.3-flash
+        - z-ai/glm-latest
+        - z-ai/glm-flash-latest
         - qwen/qwen3.8-27b
         - qwen/qwen3.8-flash
     shikanime-openai:
@@ -35,17 +35,17 @@ dotfiles_hermes_root_config_overlay:
         reference_models:
           - model: deepseek/deepseek-v4.1-flash
             provider: shikanime-openai
-          - model: z-ai/glm-5.3
+          - model: z-ai/glm-latest
             provider: shikanime-anthropic
-          - model: openai/gpt-6-luna
+          - model: openai/gpt-luna-latest
             provider: shikanime-openai
       default:
         reference_models:
-          - model: z-ai/glm-5.3
+          - model: z-ai/glm-latest
             provider: shikanime-anthropic
           - model: deepseek/deepseek-v4.1-flash
             provider: shikanime-openai
-          - model: openai/gpt-6-luna
+          - model: openai/gpt-luna-latest
             provider: shikanime-openai
   lsp:
     servers:

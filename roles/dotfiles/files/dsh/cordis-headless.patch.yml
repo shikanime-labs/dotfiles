@@ -20,7 +20,7 @@
         baseURL: https://inference.i.shikanime.studio/v1
         models:
           - name: "Z.ai: GLM 5.3 Flash"
-            id: z-ai/glm-5.3-flash
+            id: z-ai/glm-flash-latest
             contextWindow: 1048576
 - name: "@deepseek-ai/dsh-agent-default-model"
   id: agent-default-model

@@ -2,7 +2,7 @@
   "apiKeyHelper": "/Users/shikanimedeva/.claude/sks-api-key.sh",
   "env": {
     "ANTHROPIC_BASE_URL": "https://inference.i.shikanime.studio/anthropic",
-    "ANTHROPIC_MODEL": "z-ai/glm-5.3",
+    "ANTHROPIC_MODEL": "z-ai/glm-latest",
     "ANTHROPIC_SMALL_FAST_MODEL": "shikanime/auto"
   },
   "theme": "auto"
