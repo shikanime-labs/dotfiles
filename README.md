@@ -63,32 +63,22 @@ The split follows zsh's own execution model, not a preference:
 Keeping login-only setup out of `.zshrc` avoids duplicate PATH entries.
 `bash_profile.j2` mirrors the `zprofile.j2` role for bash login shells.
 
-## Hermes profile distributions
+## Hermes profiles, plugins and skills
 
-`dotfiles_hermes_profile_distributions` (host_vars) lists the catalog
-profiles a host installs from
-<https://github.com/shikanime-labs/skills>. The role pins the catalog at
-`dotfiles_hermes_profile_catalog_version` under
-`dotfiles_hermes_profile_catalog_dir`, runs
-`hermes profile install --force` when a profile has no `distribution.yaml`
-or its recorded version or source no longer matches the pinned catalog,
-and renders each profile's `config.yaml` from the fleet baseline
-(`roles/dotfiles/templates/hermes_profiles/<name>.config.yaml.j2`, the
-mapping `modules/home/ai.nix` in shikanime-labs/machines declares). The
-catalog directory is per revision, so moving the pin records a new source
-and reinstalls every listed profile. `skills.external_dirs` is the one
-host-local value: kaltashar points it at the pinned catalog's `skills/`
-tree, because a named profile does not see `~/.hermes/skills`. On a git
-install the CLI is `~/.local/bin/hermes`, which is not on a non-login
-PATH, so the host sets `dotfiles_hermes_cli` to that path.
+This repository installs none of them. They live in
+<https://github.com/shikanime-labs/skills>, and the agent on each host
+installs and updates its own copies with the `sks-selfupdate` skill. The
+profiles read the catalog from a checkout at `~/skills`, so a new host
+needs that clone and one run of the skill's step 5:
 
-`~/.hermes/profiles` is a Syncthing folder on kaltashar, and Syncthing
-applies ignore patterns only from the folder root. When
-`dotfiles_hermes_profile_stignore` names that `.stignore`, the role keeps
-a marked block there covering the payload (`SOUL.md`, `config.yaml`,
-`distribution.yaml`) of each listed profile: the rendered config carries
-host-local paths and the manifest an absolute source, and neither may
-replicate.
+```sh
+git clone https://github.com/shikanime-labs/skills ~/skills
+mkdir -p ~/.hermes/skills
+cp -r ~/skills/skills/autonomous-ai-agents/sks-selfupdate ~/.hermes/skills/
+hermes chat -q "Run step 5 of sks-selfupdate"
+```
+
+## Hermes root config
 
 `dotfiles_hermes_root_config_overlay` (defaults to `{}`; host_vars set it)
 is the part of `~/.hermes/config.yaml` that belongs to one host only. The
@@ -112,14 +102,9 @@ Rendering writes the file anew, so its layout differs from what hermes
 itself writes: the next hermes save restyles it and the next converge
 reports a change again. That is layout only; compare content.
 
-| Host      | Profiles                  |
-| --------- | ------------------------- |
-| kaltashar | coder, designer, reviewer |
-
-Converge only this part with `ansible-playbook playbooks/dotfiles.yaml
---limit <host> --tags hermes_profiles`. The root config has its own tag:
-`--tags hermes_root_config` renders `~/.hermes/config.yaml` alone, without
-the `hermes_env` secrets the untagged `.env` template needs.
+Converge only this file with `ansible-playbook playbooks/dotfiles.yaml
+--limit <host> --tags hermes_root_config`. That run doesn't need the
+`hermes_env` secrets the untagged `.env` template needs.
 
 ## Hermes secrets (env-vars)
 
