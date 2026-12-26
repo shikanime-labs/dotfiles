@@ -3,7 +3,7 @@
   "env": {
     "ANTHROPIC_BASE_URL": "https://inference.i.shikanime.studio/anthropic",
     "ANTHROPIC_MODEL": "z-ai/glm-latest",
-    "ANTHROPIC_SMALL_FAST_MODEL": "shikanime/auto"
+    "ANTHROPIC_SMALL_FAST_MODEL": "shikanime/flash-auto"
   },
   "theme": "auto"
 }
