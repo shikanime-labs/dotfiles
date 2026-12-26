@@ -3,54 +3,80 @@ Host localhost
   User shika
 
 # --- shikanime-labs/machines hosts ---
-Host telsha
-  User shika
-  HostName telsha
+Host ashira ashira.taila659a.ts.net
+  HostName ashira.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
+
+Host fushi fushi.taila659a.ts.net
+  HostName fushi.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
 
 Host ishtar
-  User shika
   HostName ishtar
+  User shika
 
 Host kaltashar
-  User shika
   HostName kaltashar
+  User shikanimedeva
 
-Host kushira
-  User shika
+Host kirvesh kirvesh.taila659a.ts.net
+  HostName kirvesh.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
+
+Host krensha krensha.taila659a.ts.net
+  HostName krensha.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
+
+Host kushira kushira.taila659a.ts.net
   HostName kushira.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
 
-Host sashina
-  User shika
-  HostName sashina.taila659a.ts.net
-
-Host nixtar
-  User shika
-  HostName nixtar.taila659a.ts.net
-
-Host ashira
-  User shika
-  HostName ashira.taila659a.ts.net
-
-Host catbox
-  User shika
-  HostName catbox
-
-Host fushi
-  User shika
-  HostName fushi.taila659a.ts.net
-
-Host manash
-  User shika
+Host manash manash.taila659a.ts.net
   HostName manash.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
 
-Host minish
-  User shika
+Host minish minish.taila659a.ts.net
   HostName minish.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
 
-Host nalsha
-  User shika
+Host nalsha nalsha.taila659a.ts.net
   HostName nalsha.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
 
-Host nemishi
-  User shika
+Host nemishi nemishi.taila659a.ts.net
   HostName nemishi.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
+
+Host nixtar nixtar.taila659a.ts.net
+  HostName nixtar.taila659a.ts.net
+  User shika
+  ForwardX11 yes
+  SetEnv TERM=xterm-256color
+
+Host sashina sashina.taila659a.ts.net
+  HostName sashina.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color
+
+Host telsha
+  HostName telsha
+  User shikanimedeva
+
+Host thinkcentre-m710t.tailfb4bb2.ts.net
+  User william-phetsinorath
+  ForwardX11 yes
+  SetEnv TERM=xterm-256color
+
+Host tulvash tulvash.taila659a.ts.net
+  HostName tulvash.taila659a.ts.net
+  User shikanime
+  SetEnv TERM=xterm-256color

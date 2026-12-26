@@ -24,11 +24,10 @@ committed.
   - `hermes_config.yaml` -- the shared Hermes root config (no secrets;
     host-local keys come from `dotfiles_hermes_root_config_overlay`)
   - `soul-<host>.md` -- host-specific SOUL
-  - `jj_config_windows.toml` -- Windows jj config (AppData path)
 - `roles/dotfiles/templates/` -- Jinja2 templates
   - `hermes_env.j2` -- hermes secrets env (from `hermes_env` extra-vars)
   - `gitconfig.j2` -- git config (Windows vs unix identity/signing)
-  - `jj_config.toml.j2` -- jj config (ssh signing backend)
+  - `jj_config.toml.j2` -- jj config (Windows vs unix identity)
   - `codex_config.toml.j2` -- Codex config
   - `zshrc.j2` / `zprofile.j2` / `bash_profile.j2` -- shells (darwin)
   - `nix_conf.j2` -- nix.conf (darwin)
@@ -87,16 +86,18 @@ mapping merged in recursively (a list replaces the shared list), so the
 shared file stays free of host-local keys and every host is converged the
 same way.
 
-kaltashar's overlay holds its A2A agent and peer entries (the bearer token
-stays an `${env:...}` reference that `hermes_env` resolves), the nix-store
-path of its PowerShell language server, its terminal working directory and
-the models its fallback, mixture-of-agents and provider entries run; the
-shared file still declares the older alias names on those paths.
+The shared file declares the settings of `modules/home/ai.nix` in
+shikanime-labs/machines and nothing else; Hermes's defaults cover the rest.
+Change a shared setting there and here together. telsha gets its root config
+from machines, so this role leaves it alone.
 
-The shared file mirrors kaltashar's config (hermes config version 51).
-telsha runs a newer hermes with a provider setup of its own that is not
-declared here yet, so leave its root config alone until its overlay
-exists.
+kaltashar's overlay holds the automata A2A agent and peer (the bearer token
+stays an `${env:...}` reference that `hermes_env` resolves), the single
+gateway that serves all its profiles, the nix-store path of its PowerShell
+language server and the Matrix rooms and users it answers.
+
+Nix ships Piper and faster-whisper with Hermes. A host without Nix installs
+them once through `hermes tools`.
 
 Rendering writes the file anew, so its layout differs from what hermes
 itself writes: the next hermes save restyles it and the next converge
@@ -111,6 +112,7 @@ Converge only this file with `ansible-playbook playbooks/dotfiles.yaml
 Hermes Agent secrets are injected via `hermes_env.j2` from the `hermes_env`
 mapping supplied at runtime (`--extra-vars @secrets.yaml`). Keys:
 
+- `A2A_OWN_TOKEN`
 - `DISCORD_BOT_TOKEN`
 - `DISCORD_ALLOWED_USERS`
 - `MATRIX_HOMESERVER`
@@ -118,3 +120,7 @@ mapping supplied at runtime (`--extra-vars @secrets.yaml`). Keys:
 - `GOOGLE_API_KEY`
 - `GITHUB_TOKEN`
 - `DISCORD_HOME_CHANNEL`
+- `HERMES_DASHBOARD_SESSION_TOKEN`
+- `HERMES_PEER_AUTOMATA_KEY`
+- `SKS_API_KEY`
+- `SYNCTHING_API_KEY`

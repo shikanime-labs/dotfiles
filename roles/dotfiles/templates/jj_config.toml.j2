@@ -1,46 +1,54 @@
-{% if ansible_facts['os_family'] == 'Darwin' %}
 #:schema https://docs.jj-vcs.dev/latest/config-schema.json
 
 [user]
+{% if ansible_facts['os_family'] == 'Windows' %}
+name = "William Phetsinorath"
+email = "william.phetsinorath@shikanime.studio"
+{% else %}
 name = "Shikanime"
 email = "shikanime@shikanime.studio"
+{% endif %}
 
 [git]
-push-bookmarks = ["shikanime/*"]
-sign-on-push = false
 private-commits = "description(substring:\"[private]\")"
+sign-on-push = true
 
 [signing]
-behavior = "own"
 backend = "ssh"
+behavior = "own"
+{% if ansible_facts['os_family'] == 'Windows' %}
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPFC5VCX4U04t82TizoUmXxZ064cOqNtswe0zPDqWWRj"
+{% else %}
 key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDsUrtJU0kAg39S6Is4hOhiCIbZusi7/MHAvLYY0M7L3"
+{% endif %}
+
+[remotes.origin]
+auto-track-bookmarks = "shikanime/*"
 
 [remotes.upstream]
 auto-track-bookmarks = "main"
 
 [ui]
+default-command = "log"
 movement.edit = true
 
 [aliases]
-prune = ["abandon", "nulls()", "conflicts()"]
-restack = ["rebase", "--onto", "trunk()", "--source", "roots(trunk()..) & mutable()", "--simplify-parents"]
+fetch = ["git", "fetch", "--all-remotes"]
+prune = ["abandon", "empty() & mutable()", "conflicts()"]
+push = ["git", "push"]
+restack = ["rebase", "--onto", "trunk()", "--source", "branch_heads()", "--simplify-parents"]
 stack = ["rebase", "--after", "trunk()", "--before", "closest_merge(@)"]
 stage = ["stack", "-r", "closest_merge(@)+:: ~ empty()"]
-fetch = ["git", "fetch", "--all-remotes"]
 switch = ["workspace", "add"]
-push = ["git", "push"]
-l = ["log", "-r", "(main..@):: | (..main)~@"]
-s = ["status"]
-n = ["new"]
-co = ["checkout"]
-br = ["branch"]
 
 [revset-aliases]
+"branch_heads()" = "roots(trunk()..) & mutable() & ~tags()"
 "closest_merge(to)" = "heads(::to & merges())"
-"nulls()" = "empty() & mutable()"
+"stacked()" = "ancestors(reachable(trunk(), mutable()), 2) & mutable()"
 
-templates.commit_trailers = """
+[templates]
+commit_trailers = """
 format_signed_off_by_trailer(self)
 ++ if(!trailers.contains_key("Change-Id"), format_gerrit_change_id_trailer(self))
 """
-{% endif %}
+git_push_bookmark = '"shikanime/push-" ++ change_id.short()'
