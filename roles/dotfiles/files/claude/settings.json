@@ -1,5 +1,5 @@
 {
-  "apiKeyHelper": "/Users/shikanimedeva/.claude/sks-api-key.sh",
+  "apiKeyHelper": "/Users/shikanimedeva/.claude/inference-api-key.sh",
   "env": {
     "ANTHROPIC_BASE_URL": "https://inference.i.shikanime.studio/anthropic",
     "ANTHROPIC_MODEL": "z-ai/glm-latest",
