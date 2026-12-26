@@ -50,12 +50,6 @@
           - name: "Z.ai: GLM 5.3"
             id: z-ai/glm-latest
             contextWindow: 1048576
-          - name: "Qwen: Qwen3.6 35B A3B FP8 (Hetzner)"
-            id: Qwen/Qwen3.6-35B-A3B-FP8
-            contextWindow: 262144
-          - name: "Qwen: Qwen3.8 27B (Hetzner)"
-            id: Qwen3.8-27B
-            contextWindow: 262144
 - name: "@deepseek-ai/dsh-llm-deepseek-account"
   id: llm-deepseek-account
   config:
