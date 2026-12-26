@@ -13,7 +13,7 @@
     <transport>{{ syncthing_ldap.transport }}</transport>
     <insecureSkipVerify>{{ syncthing_ldap.insecure_skip_verify | default(false) | string | lower }}</insecureSkipVerify>
     <searchBaseDN>{{ syncthing_ldap.search_base_dn }}</searchBaseDN>
-    <searchFilter>{{ syncthing_ldap.search_filter }}</searchFilter>
+    <searchFilter>{{ syncthing_ldap.search_filter | e }}</searchFilter>
   </ldap>
   <options>
     <listenAddress>default</listenAddress>
