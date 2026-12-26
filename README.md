@@ -122,5 +122,5 @@ mapping supplied at runtime (`--extra-vars @secrets.yaml`). Keys:
 - `DISCORD_HOME_CHANNEL`
 - `HERMES_DASHBOARD_SESSION_TOKEN`
 - `HERMES_PEER_AUTOMATA_KEY`
-- `SKS_API_KEY`
+- `INFERENCE_API_KEY`
 - `SYNCTHING_API_KEY`

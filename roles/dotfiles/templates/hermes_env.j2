@@ -11,7 +11,7 @@ DISCORD_HOME_CHANNEL_THREAD_ID=
 A2A_OWN_TOKEN={{ hermes_env.A2A_OWN_TOKEN | default('') }}
 HERMES_DASHBOARD_SESSION_TOKEN={{ hermes_env.HERMES_DASHBOARD_SESSION_TOKEN | default('') }}
 HERMES_PEER_AUTOMATA_KEY={{ hermes_env.HERMES_PEER_AUTOMATA_KEY | default('') }}
-SKS_API_KEY={{ hermes_env.SKS_API_KEY | default('') }}
+INFERENCE_API_KEY={{ hermes_env.INFERENCE_API_KEY | default('') }}
 {% if ansible_facts.os_family == 'Darwin' -%}
 # Hermes Agent browser tools — use the system Chrome/Chromium binary.
 AGENT_BROWSER_EXECUTABLE_PATH=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
