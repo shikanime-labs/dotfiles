@@ -41,8 +41,11 @@
         api: openai-completions
         baseURL: https://inference.i.shikanime.studio/v1
         models:
-          - name: "Shikanime: Auto"
-            id: shikanime/auto
+          - name: "Shikanime: Flash Auto"
+            id: shikanime/flash-auto
+            contextWindow: 1048576
+          - name: "Shikanime: Pro Auto"
+            id: shikanime/pro-auto
             contextWindow: 1048576
           - name: "Z.ai: GLM 5.3 Flash"
             id: z-ai/glm-flash-latest
@@ -87,7 +90,9 @@
     enabled: true
     allowedModels:
       - provider: inference
-        model: shikanime/auto
+        model: shikanime/flash-auto
+      - provider: inference
+        model: shikanime/pro-auto
       - provider: inference
         model: z-ai/glm-flash-latest
       - provider: inference
