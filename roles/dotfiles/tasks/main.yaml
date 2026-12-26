@@ -24,7 +24,3 @@
     backup: true
   loop_control:
     label: "{{ item.dest }}"
-- name: Install the catalog profile distributions
-  ansible.builtin.import_tasks: hermes_profiles.yaml
-  when: dotfiles_hermes_profile_distributions | length > 0
-  tags: [hermes_profiles]

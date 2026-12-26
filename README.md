@@ -24,11 +24,10 @@ committed.
   - `hermes_config.yaml` -- the shared Hermes root config (no secrets;
     host-local keys come from `dotfiles_hermes_root_config_overlay`)
   - `soul-<host>.md` -- host-specific SOUL
-  - `jj_config_windows.toml` -- Windows jj config (AppData path)
 - `roles/dotfiles/templates/` -- Jinja2 templates
   - `hermes_env.j2` -- hermes secrets env (from `hermes_env` extra-vars)
   - `gitconfig.j2` -- git config (Windows vs unix identity/signing)
-  - `jj_config.toml.j2` -- jj config (ssh signing backend)
+  - `jj_config.toml.j2` -- jj config (Windows vs unix identity)
   - `codex_config.toml.j2` -- Codex config
   - `zshrc.j2` / `zprofile.j2` / `bash_profile.j2` -- shells (darwin)
   - `nix_conf.j2` -- nix.conf (darwin)
@@ -63,32 +62,22 @@ The split follows zsh's own execution model, not a preference:
 Keeping login-only setup out of `.zshrc` avoids duplicate PATH entries.
 `bash_profile.j2` mirrors the `zprofile.j2` role for bash login shells.
 
-## Hermes profile distributions
+## Hermes profiles, plugins and skills
 
-`dotfiles_hermes_profile_distributions` (host_vars) lists the catalog
-profiles a host installs from
-<https://github.com/shikanime-labs/skills>. The role pins the catalog at
-`dotfiles_hermes_profile_catalog_version` under
-`dotfiles_hermes_profile_catalog_dir`, runs
-`hermes profile install --force` when a profile has no `distribution.yaml`
-or its recorded version or source no longer matches the pinned catalog,
-and renders each profile's `config.yaml` from the fleet baseline
-(`roles/dotfiles/templates/hermes_profiles/<name>.config.yaml.j2`, the
-mapping `modules/home/ai.nix` in shikanime-labs/machines declares). The
-catalog directory is per revision, so moving the pin records a new source
-and reinstalls every listed profile. `skills.external_dirs` is the one
-host-local value: kaltashar points it at the pinned catalog's `skills/`
-tree, because a named profile does not see `~/.hermes/skills`. On a git
-install the CLI is `~/.local/bin/hermes`, which is not on a non-login
-PATH, so the host sets `dotfiles_hermes_cli` to that path.
+This repository installs none of them. They live in
+<https://github.com/shikanime-labs/skills>, and the agent on each host
+installs and updates its own copies with the `sks-selfupdate` skill. The
+profiles read the catalog from a checkout at `~/skills`, so a new host
+needs that clone and one run of the skill's step 5:
 
-`~/.hermes/profiles` is a Syncthing folder on kaltashar, and Syncthing
-applies ignore patterns only from the folder root. When
-`dotfiles_hermes_profile_stignore` names that `.stignore`, the role keeps
-a marked block there covering the payload (`SOUL.md`, `config.yaml`,
-`distribution.yaml`) of each listed profile: the rendered config carries
-host-local paths and the manifest an absolute source, and neither may
-replicate.
+```sh
+git clone https://github.com/shikanime-labs/skills ~/skills
+mkdir -p ~/.hermes/skills
+cp -r ~/skills/skills/autonomous-ai-agents/sks-selfupdate ~/.hermes/skills/
+hermes chat -q "Run step 5 of sks-selfupdate"
+```
+
+## Hermes root config
 
 `dotfiles_hermes_root_config_overlay` (defaults to `{}`; host_vars set it)
 is the part of `~/.hermes/config.yaml` that belongs to one host only. The
@@ -97,35 +86,33 @@ mapping merged in recursively (a list replaces the shared list), so the
 shared file stays free of host-local keys and every host is converged the
 same way.
 
-kaltashar's overlay holds its A2A agent and peer entries (the bearer token
-stays an `${env:...}` reference that `hermes_env` resolves), the nix-store
-path of its PowerShell language server, its terminal working directory and
-the models its fallback, mixture-of-agents and provider entries run; the
-shared file still declares the older alias names on those paths.
+The shared file declares the settings of `modules/home/ai.nix` in
+shikanime-labs/machines and nothing else; Hermes's defaults cover the rest.
+Change a shared setting there and here together. telsha gets its root config
+from machines, so this role leaves it alone.
 
-The shared file mirrors kaltashar's config (hermes config version 51).
-telsha runs a newer hermes with a provider setup of its own that is not
-declared here yet, so leave its root config alone until its overlay
-exists.
+kaltashar's overlay holds the automata A2A agent and peer (the bearer token
+stays an `${env:...}` reference that `hermes_env` resolves), the single
+gateway that serves all its profiles, the nix-store path of its PowerShell
+language server and the Matrix rooms and users it answers.
+
+Nix ships Piper and faster-whisper with Hermes. A host without Nix installs
+them once through `hermes tools`.
 
 Rendering writes the file anew, so its layout differs from what hermes
 itself writes: the next hermes save restyles it and the next converge
 reports a change again. That is layout only; compare content.
 
-| Host      | Profiles                  |
-| --------- | ------------------------- |
-| kaltashar | coder, designer, reviewer |
-
-Converge only this part with `ansible-playbook playbooks/dotfiles.yaml
---limit <host> --tags hermes_profiles`. The root config has its own tag:
-`--tags hermes_root_config` renders `~/.hermes/config.yaml` alone, without
-the `hermes_env` secrets the untagged `.env` template needs.
+Converge only this file with `ansible-playbook playbooks/dotfiles.yaml
+--limit <host> --tags hermes_root_config`. That run doesn't need the
+`hermes_env` secrets the untagged `.env` template needs.
 
 ## Hermes secrets (env-vars)
 
 Hermes Agent secrets are injected via `hermes_env.j2` from the `hermes_env`
 mapping supplied at runtime (`--extra-vars @secrets.yaml`). Keys:
 
+- `A2A_OWN_TOKEN`
 - `DISCORD_BOT_TOKEN`
 - `DISCORD_ALLOWED_USERS`
 - `MATRIX_HOMESERVER`
@@ -133,3 +120,7 @@ mapping supplied at runtime (`--extra-vars @secrets.yaml`). Keys:
 - `GOOGLE_API_KEY`
 - `GITHUB_TOKEN`
 - `DISCORD_HOME_CHANNEL`
+- `HERMES_DASHBOARD_SESSION_TOKEN`
+- `HERMES_PEER_AUTOMATA_KEY`
+- `SKS_API_KEY`
+- `SYNCTHING_API_KEY`

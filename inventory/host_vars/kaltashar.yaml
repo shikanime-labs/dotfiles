@@ -1,60 +1,11 @@
 ansible_host: kaltashar.local
 ansible_user: shikanimedeva
 hermes_soul_operator: "kaltashar"
-dotfiles_hermes_cli: "{{ ansible_facts.env.HOME }}/.local/bin/hermes"
-dotfiles_hermes_profile_distributions: [coder, designer, reviewer]
-dotfiles_hermes_profile_skills_external_dirs:
-  - "{{ dotfiles_hermes_profile_catalog_dir }}/skills"
-dotfiles_hermes_profile_stignore: "{{ ansible_facts.env.HOME }}/.hermes/profiles/.stignore"
 dotfiles_hermes_root_config_managed: true
 dotfiles_hermes_root_config_overlay:
-  providers:
-    shikanime-anthropic:
-      models:
-        - z-ai/glm-latest
-        - z-ai/glm-flash-latest
-        - qwen/qwen3.8-27b
-        - qwen/qwen3.8-flash
-    shikanime-openai:
-      default_model: qwen/qwen3.8-flash
-      models:
-        - qwen/qwen3.8-flash
-        - qwen/qwen3.8-27b
-  fallback_providers:
-    - api_mode: anthropic_messages
-      model: qwen/qwen3.8-flash
-      provider: custom:shikanime-anthropic
-    - api_mode: anthropic_messages
-      model: deepseek/deepseek-v4.1
-      provider: custom:shikanime-anthropic
-  terminal:
-    cwd: /Users/shikanimedeva
-  moa:
-    presets:
-      broad:
-        reference_models:
-          - model: deepseek/deepseek-v4.1-flash
-            provider: shikanime-openai
-          - model: z-ai/glm-latest
-            provider: shikanime-anthropic
-          - model: openai/gpt-luna-latest
-            provider: shikanime-openai
-      default:
-        reference_models:
-          - model: z-ai/glm-latest
-            provider: shikanime-anthropic
-          - model: deepseek/deepseek-v4.1-flash
-            provider: shikanime-openai
-          - model: openai/gpt-luna-latest
-            provider: shikanime-openai
-  lsp:
-    servers:
-      powershell:
-        command:
-          - /nix/store/q30awp4q13y02hzgrpqkkw8sn50hw46h-powershell-editor-services-4.7.0/lib/powershell-editor-services
   a2a_agents:
-    nishir:
-      url: https://nishir.taila659a.ts.net:9900
+    automata:
+      url: https://a2a.automata.i.shikanime.studio
       auth:
         type: bearer
         token: ${env:A2A_OWN_TOKEN}
@@ -62,5 +13,18 @@ dotfiles_hermes_root_config_overlay:
         - command
         - workstation
   bot_peers:
-    nishir:
-      url: https://nishir.taila659a.ts.net:8642
+    automata:
+      url: https://automata.taila659a.ts.net:8642
+  gateway:
+    multiplex_profiles: true
+  lsp:
+    servers:
+      powershell:
+        command:
+          - /nix/store/q30awp4q13y02hzgrpqkkw8sn50hw46h-powershell-editor-services-4.7.0/lib/powershell-editor-services
+  matrix:
+    allowed_rooms:
+      - "#automata:matrix.taila659a.ts.net"
+    allowed_users:
+      - "@admin:matrix.taila659a.ts.net"
+      - "@shikanime:matrix.taila659a.ts.net"

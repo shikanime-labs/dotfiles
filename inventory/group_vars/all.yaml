@@ -48,10 +48,6 @@ syncthing_folders:
     label: Documents
     path: ~/Sync/Documents
     devices: [kaltashar, nishir, ishtar, telsha]
-  - id: qw9xi-g4ckd
-    label: Hermes Skills
-    path: ~/.hermes/skills
-    devices: [kaltashar, nishir, ishtar, telsha, mirash]
   - id: z5xxv-jkpcs
     label: Staging/Documents
     path: ~/Sync/Staging/Documents
