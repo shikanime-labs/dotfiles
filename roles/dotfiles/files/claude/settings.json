@@ -1,6 +1,1 @@
-{
-  "env": {
-    "DISABLE_ERROR_REPORTING": "1"
-  },
-  "theme": "auto"
-}
+{ "env": { "DISABLE_ERROR_REPORTING": "1" }, "theme": "auto" }
