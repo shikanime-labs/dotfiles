@@ -31,6 +31,10 @@
   config:
     default: standard
     selectedDefault: cordis
+- name: "@deepseek-ai/dsh-plugin-package-inventory-deepseek"
+  id: plugin-package-inventory-deepseek
+  config:
+    enabled: false
 - name: "@deepseek-ai/dsh-llm-pi-ai"
   id: llm-pi-ai
   config:
