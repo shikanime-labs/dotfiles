@@ -1,9 +1,6 @@
 dotfiles_files:
   - src: claude/settings.json
     dest: ~/.claude/settings.json
-  - src: claude/inference-api-key.sh
-    dest: ~/.claude/inference-api-key.sh
-    mode: "0700"
   - src: dsh/cordis-desktop.patch.yml
     dest: ~/.dsh/profiles/desktop/cordis.patch.yml
   - src: dsh/cordis-headless.patch.yml

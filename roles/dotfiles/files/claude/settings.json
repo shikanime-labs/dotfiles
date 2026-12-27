@@ -1,9 +1,5 @@
 {
-  "apiKeyHelper": "/Users/shikanimedeva/.claude/inference-api-key.sh",
   "env": {
-    "ANTHROPIC_BASE_URL": "https://inference.i.shikanime.studio/anthropic",
-    "ANTHROPIC_MODEL": "z-ai/glm-latest",
-    "ANTHROPIC_SMALL_FAST_MODEL": "shikanime/flash-auto",
     "DISABLE_ERROR_REPORTING": "1"
   },
   "theme": "auto"
