@@ -135,31 +135,31 @@
       inject: [credentials]
       config:
         url: https://inference.i.shikanime.studio/mcp/flux
-        headers:
-          Authorization: Bearer ${credential:INFERENCE_API_KEY}
         expandTemplates: true
         serverName: flux
         transport: streamable-http
         failOnStartupError: false
+        headers:
+          Authorization: Bearer ${credential:INFERENCE_API_KEY}
     - name: "@deepseek-ai/dsh-mcp-client"
       id: mcp-grafana
       inject: [credentials]
       config:
         url: https://inference.i.shikanime.studio/mcp/grafana
-        headers:
-          Authorization: Bearer ${credential:INFERENCE_API_KEY}
         expandTemplates: true
         serverName: grafana
         transport: streamable-http
         failOnStartupError: false
+        headers:
+          Authorization: Bearer ${credential:INFERENCE_API_KEY}
     - name: "@deepseek-ai/dsh-mcp-client"
       id: mcp-kubernetes
       inject: [credentials]
       config:
         url: https://inference.i.shikanime.studio/mcp/kubernetes
-        headers:
-          Authorization: Bearer ${credential:INFERENCE_API_KEY}
         expandTemplates: true
         serverName: kubernetes
         transport: streamable-http
         failOnStartupError: false
+        headers:
+          Authorization: Bearer ${credential:INFERENCE_API_KEY}
