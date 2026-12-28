@@ -1,5 +1,5 @@
 {
-  description = "Personal dotfiles managed with chezmoi";
+  description = "Personal dotfiles managed with Ansible";
 
   inputs = {
     devenv = {
