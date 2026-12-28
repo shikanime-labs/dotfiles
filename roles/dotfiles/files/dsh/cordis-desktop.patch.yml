@@ -130,11 +130,36 @@
               ".nix": nix
     - name: "@deepseek-ai/dsh-tool-lsp"
       id: tool-lsp
-    # Hermes `mcp_servers.aperture`.
     - name: "@deepseek-ai/dsh-mcp-client"
-      id: mcp-aperture
+      id: mcp-flux
+      inject: [credentials]
       config:
-        url: https://ai.taila659a.ts.net/v1/mcp
-        serverName: aperture
+        url: https://inference.i.shikanime.studio/mcp/flux
+        expandTemplates: true
+        serverName: flux
         transport: streamable-http
         failOnStartupError: false
+        headers:
+          Authorization: Bearer ${credential:INFERENCE_API_KEY}
+    - name: "@deepseek-ai/dsh-mcp-client"
+      id: mcp-grafana
+      inject: [credentials]
+      config:
+        url: https://inference.i.shikanime.studio/mcp/grafana
+        expandTemplates: true
+        serverName: grafana
+        transport: streamable-http
+        failOnStartupError: false
+        headers:
+          Authorization: Bearer ${credential:INFERENCE_API_KEY}
+    - name: "@deepseek-ai/dsh-mcp-client"
+      id: mcp-kubernetes
+      inject: [credentials]
+      config:
+        url: https://inference.i.shikanime.studio/mcp/kubernetes
+        expandTemplates: true
+        serverName: kubernetes
+        transport: streamable-http
+        failOnStartupError: false
+        headers:
+          Authorization: Bearer ${credential:INFERENCE_API_KEY}
