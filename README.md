@@ -77,7 +77,7 @@ for p in coder designer orchestrator reviewer; do
   hermes -p $p plugins install honcho --no-enable --yes-deps
 done
 hermes plugins install honcho --no-enable --yes-deps
-for p in advanced-delegation google hermes-memory-wiki hermes-security \
+for p in advanced-delegation google hermes-security \
   obsidian proof-finder rea; do
   hermes plugins install $p --no-enable --yes-deps
 done
