@@ -65,9 +65,10 @@ Keeping login-only setup out of `.zshrc` avoids duplicate PATH entries.
 ## Hermes profiles, plugins and skills
 
 This repository installs none of them. They live in
-<https://github.com/shikanime-labs/skills>, and each host reads the skills
-from a checkout at `~/skills` and installs the profiles from it. A new host
-needs that clone, the profiles and four plugins:
+<https://github.com/shikanime-labs/skills>. The main agent installs and updates
+its own copies of the skills with the `sks-curate` skill, and the profiles read
+them from a checkout at `~/skills`. A new host needs that clone, the profiles,
+four plugins and one run of the skill's step 5:
 
 ```sh
 git clone https://github.com/shikanime-labs/skills ~/skills
@@ -79,14 +80,17 @@ hermes plugins install honcho --no-enable --yes-deps
 for p in advanced-delegation hermes-security rea; do
   hermes plugins install $p --no-enable --yes-deps
 done
+mkdir -p ~/.hermes/skills
+cp -r ~/skills/skills/autonomous-ai-agents/sks-curate ~/.hermes/skills/
+hermes chat -q "Run step 5 of sks-curate on this host only, and install \
+every catalog skill in the main home"
 ```
 
 The shared config and the profiles enable `honcho`, and Hermes looks for it in
 the main home and in each profile separately. Only the shared config enables
 the other three.
 
-To update, pull `~/skills` and follow the resync steps of the `sks-curate`
-skill.
+To update, ask the agent to run that step again.
 
 ## Hermes root config
 
@@ -105,9 +109,8 @@ from machines, so this role leaves it alone.
 kaltashar's overlay holds the automata A2A agent and peer (the bearer token
 stays an `${env:...}` reference that `hermes_env` resolves), the single
 gateway that serves all its profiles, the nix-store path of its PowerShell
-language server, the Matrix rooms and users it answers, its default model and
-the skills checkout. It speaks through OpenAI, because Piper has no build for
-Intel Macs.
+language server, the Matrix rooms and users it answers and its default model.
+It speaks through OpenAI, because Piper has no build for Intel Macs.
 
 Nix ships Piper and faster-whisper with Hermes. A host without Nix installs
 them once through `hermes tools`.
