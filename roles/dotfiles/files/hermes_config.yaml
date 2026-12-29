@@ -78,7 +78,6 @@ plugins:
     - google
     - hermes-security
     - honcho
-    - memory-wiki
     - obsidian
     - platforms/a2a-platform
     - proof-finder
