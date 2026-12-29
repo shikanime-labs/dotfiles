@@ -75,6 +75,7 @@ platforms:
     enabled: true
 plugins:
   enabled:
+    - advanced-delegation
     - disk-cleanup
     - honcho
     - platforms/a2a-platform
