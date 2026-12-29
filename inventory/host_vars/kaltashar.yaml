@@ -28,3 +28,11 @@ dotfiles_hermes_root_config_overlay:
     allowed_users:
       - "@admin:matrix.taila659a.ts.net"
       - "@shikanime:matrix.taila659a.ts.net"
+  model:
+    default: shikanime/flash-auto
+  skills:
+    external_dirs:
+      - ~/skills/skills
+  tts:
+    provider: openai
+    use_gateway: true

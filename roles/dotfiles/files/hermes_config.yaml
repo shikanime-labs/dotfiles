@@ -1,9 +1,5 @@
-agent:
-  reasoning_effort: max
 bot_desktop:
   auto_start: true
-context:
-  engine: lcm
 curator:
   consolidate: true
   prune_builtins: true
@@ -25,6 +21,8 @@ fallback_providers:
     provider: shikanime
   - model: shikanime/flash-auto
     provider: shikanime
+kanban:
+  orchestrator_profile: orchestrator
 memory:
   provider: honcho
 moa:
@@ -77,19 +75,13 @@ platforms:
     enabled: true
 plugins:
   enabled:
+    - advanced-delegation
     - disk-cleanup
-    - hermes-lcm
-    - hermes-mobile-app-connector
+    - hermes-security
     - honcho
-    - memory-wiki
     - platforms/a2a-platform
-    - ponytail
+    - rea
     - security-guidance
-  entries:
-    hermes-lcm:
-      allow_tool_override: true
-    ponytail:
-      allow_tool_override: true
 privacy:
   redact_pii: true
 providers:
