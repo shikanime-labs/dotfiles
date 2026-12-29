@@ -67,7 +67,7 @@ Keeping login-only setup out of `.zshrc` avoids duplicate PATH entries.
 This repository installs none of them. They live in
 <https://github.com/shikanime-labs/skills>, and each host reads the skills
 from a checkout at `~/skills` and installs the profiles from it. A new host
-needs that clone, the profiles and two plugins:
+needs that clone, the profiles and four plugins:
 
 ```sh
 git clone https://github.com/shikanime-labs/skills ~/skills
@@ -76,12 +76,14 @@ for p in coder designer orchestrator reviewer; do
   hermes -p $p plugins install honcho --no-enable --yes-deps
 done
 hermes plugins install honcho --no-enable --yes-deps
-hermes plugins install advanced-delegation --no-enable --yes-deps
+for p in advanced-delegation hermes-security rea; do
+  hermes plugins install $p --no-enable --yes-deps
+done
 ```
 
 The shared config and the profiles enable `honcho`, and Hermes looks for it in
 the main home and in each profile separately. Only the shared config enables
-`advanced-delegation`.
+the other three.
 
 To update, pull `~/skills` and follow the resync steps of the `sks-curate`
 skill.

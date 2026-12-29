@@ -77,8 +77,10 @@ plugins:
   enabled:
     - advanced-delegation
     - disk-cleanup
+    - hermes-security
     - honcho
     - platforms/a2a-platform
+    - rea
     - security-guidance
 privacy:
   redact_pii: true
