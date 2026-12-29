@@ -77,9 +77,13 @@ plugins:
   enabled:
     - advanced-delegation
     - disk-cleanup
+    - google
     - hermes-security
     - honcho
+    - memory-wiki
+    - obsidian
     - platforms/a2a-platform
+    - proof-finder
     - rea
     - security-guidance
 privacy:

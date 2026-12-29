@@ -68,7 +68,7 @@ This repository installs none of them. They live in
 <https://github.com/shikanime-labs/skills>. The main agent installs and updates
 its own copies of the skills with the `sks-curate` skill, and the profiles read
 them from a checkout at `~/skills`. A new host needs that clone, the profiles,
-four plugins and one run of the skill's step 5:
+eight plugins and one run of the skill's step 5:
 
 ```sh
 git clone https://github.com/shikanime-labs/skills ~/skills
@@ -77,9 +77,15 @@ for p in coder designer orchestrator reviewer; do
   hermes -p $p plugins install honcho --no-enable --yes-deps
 done
 hermes plugins install honcho --no-enable --yes-deps
-for p in advanced-delegation hermes-security rea; do
+for p in advanced-delegation google hermes-memory-wiki hermes-security \
+  obsidian proof-finder rea; do
   hermes plugins install $p --no-enable --yes-deps
 done
+hermes -p coder plugins install proof-finder --no-enable --yes-deps
+hermes -p coder plugins install rea --no-enable --yes-deps
+hermes -p designer plugins install obsidian --no-enable --yes-deps
+hermes -p orchestrator plugins install advanced-delegation --no-enable --yes-deps
+hermes -p reviewer plugins install hermes-security --no-enable --yes-deps
 mkdir -p ~/.hermes/skills
 cp -r ~/skills/skills/autonomous-ai-agents/sks-curate ~/.hermes/skills/
 hermes chat -q "Run step 5 of sks-curate on this host only, and install \
@@ -87,8 +93,8 @@ every catalog skill in the main home"
 ```
 
 The shared config and the profiles enable `honcho`, and Hermes looks for it in
-the main home and in each profile separately. Only the shared config enables
-the other three.
+the main home and in each profile separately. The main home gets
+the other seven, and each profile the ones its own config enables.
 
 To update, ask the agent to run that step again.
 
