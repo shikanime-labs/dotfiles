@@ -77,6 +77,7 @@ plugins:
   enabled:
     - advanced-delegation
     - disk-cleanup
+    - google
     - hermes-security
     - honcho
     - platforms/a2a-platform
