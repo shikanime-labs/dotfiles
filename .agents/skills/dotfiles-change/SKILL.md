@@ -10,12 +10,12 @@ metadata:
     tags: [ansible, dotfiles, hermes, workstation]
 ---
 
-# Change the Dotfiles
+# Change This Repo Safely
 
 Ansible copies these files to the maintainer's own computers. Nothing deploys
-by itself, and agents do not deploy it.
+by itself, and agents do not deploy it. Follow the steps in order.
 
-## Where a value goes
+## 1. Find the skill or the file
 
 | It concerns | File |
 | --- | --- |
@@ -26,69 +26,86 @@ by itself, and agents do not deploy it.
 | A file with variables | `roles/dotfiles/templates/<name>.j2`, same |
 | A secret | not here: given when Ansible runs |
 
-## Rules
+## 2. Look before editing
+
+Read the role's defaults and the host files before adding a file entry.
+`dotfiles_files_extra` and `dotfiles_templates_extra` add to the shared list for
+a system or a host.
+
+## 3. Edit
 
 - The shared Hermes config, `roles/dotfiles/files/hermes_config.yaml`, follows
   `modules/home/ai.nix` in `machines`. Change both, or say why not. Only what
   is special to one computer goes in its host file.
 - No Hermes profiles, plugins or skills here. They live in
   `shikanime-labs/skills`.
-- Claude Code and Codex each use their own vendor. Do not point them at the
-  inference gateway. Hermes and DeepSeek Harness do use it.
+- Claude Code and Codex each use their own vendor, because each can have only
+  one. Do not point them at the inference gateway. Hermes and DeepSeek Harness
+  do use it.
 - Keep a tool's default. Do not write a setting that repeats it.
 - Turn off a tool's telemetry with its own setting.
-- An SSH, Syncthing or account change can lock the maintainer out. Ask first.
+- Give files with private content `mode: "0600"`.
 
-## Steps
+## 4. Check
 
-1. Read the role's defaults and the host files before adding a file entry.
-   `dotfiles_files_extra` and `dotfiles_templates_extra` add to the shared
-   list for a system or a host.
+Nothing here touches a computer:
 
-2. Edit. Give files with private content `mode: "0600"`.
+```bash
+nix fmt --accept-flake-config
+nix shell nixpkgs#ansible -c ansible-playbook \
+  -i inventory/hosts.yaml playbooks/dotfiles.yaml --syntax-check
+nix shell nixpkgs#ansible -c ansible-inventory \
+  -i inventory/hosts.yaml --host <host>
+```
 
-3. Check, without touching any computer:
+Run the last one for each computer that the change reaches, and look for the
+value. For a template, render it into `/tmp` with made-up secrets and read the
+result:
 
-   ```bash
-   nix fmt --accept-flake-config
-   nix shell nixpkgs#ansible -c ansible-playbook \
-     -i inventory/hosts.yaml playbooks/dotfiles.yaml --syntax-check
-   nix shell nixpkgs#ansible -c ansible-inventory \
-     -i inventory/hosts.yaml --host <host>
-   ```
+```bash
+echo '{"hermes_env": {}}' > /tmp/fake.yaml   # add each variable it misses
+cat > /tmp/render.yaml <<'EOF'
+- hosts: all
+  connection: local
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  tasks:
+    - ansible.builtin.template:
+        src: "{{ src }}"
+        dest: /tmp/rendered
+EOF
+nix shell nixpkgs#ansible -c ansible-playbook \
+  -i inventory/hosts.yaml --limit <host> /tmp/render.yaml \
+  -e "src=$PWD/roles/dotfiles/templates/<name>.j2" -e @/tmp/fake.yaml
+```
 
-   Run the last one for each computer that the change reaches, and look for the
-   value.
+## 5. Say what it affects
 
-4. For a template, render it into `/tmp` with made-up secrets and read the
-   result. This connects to no computer:
+Write in the PR which computers change, and that nothing was deployed.
 
-   ```bash
-   cat > /tmp/render.yaml <<'EOF'
-   - hosts: all
-     connection: local
-     vars:
-       ansible_python_interpreter: "{{ ansible_playbook_python }}"
-     tasks:
-       - ansible.builtin.template:
-           src: "{{ src }}"
-           dest: /tmp/rendered
-   EOF
-   nix shell nixpkgs#ansible -c ansible-playbook \
-     -i inventory/hosts.yaml --limit <host> /tmp/render.yaml \
-     -e "src=$PWD/roles/dotfiles/templates/<name>.j2" -e @/tmp/fake.yaml
-   ```
+## 6. Ask first
 
-5. Open the PR, and say that nothing was deployed.
+- Merge a PR.
+- Deploy to a computer.
+- An SSH, Syncthing or account change: it can lock the maintainer out.
+- A request that breaks a rule of step 3. Do the rest, and ask about that part.
+
+## 7. Finish
+
+After the merge, tell the maintainer that the change waits for their next
+Ansible run. Then write down what you learned, in this file.
 
 ## Pitfalls
 
-- A list in a host file replaces the shared list. It is not added to it.
-- `telsha` is also managed by `machines`. Check there first that the same file
-  is not written by both.
-- `ishtar` runs Windows. Paths and some programs differ, and Hermes has no
+- **A list in a host file replaces the shared list.** It is not added to it.
+- **`telsha` is also managed by `machines`.** Check there first that the same
+  file is not written by both.
+- **`ishtar` runs Windows.** Paths and some programs differ, and Hermes has no
   Matrix gateway there.
-- Copies are kept as backups next to the replaced file, with its old content.
+- **The system in a rendered template is the one you run it on**, not the one
+  of `<host>`.
+- **Replaced files stay as backups** next to the new one, with their old
+  content.
 
 ## Verification
 
