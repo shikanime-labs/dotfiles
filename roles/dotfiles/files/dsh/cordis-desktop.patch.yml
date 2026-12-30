@@ -48,6 +48,9 @@
           - name: "Shikanime: Flash Auto"
             id: shikanime/flash-auto
             contextWindow: 1048576
+          - name: "Shikanime: Mesh Auto"
+            id: shikanime/mesh-auto
+            contextWindow: 1048576
           - name: "Shikanime: Pro Auto"
             id: shikanime/pro-auto
             contextWindow: 1048576
@@ -95,6 +98,8 @@
     allowedModels:
       - provider: inference
         model: shikanime/flash-auto
+      - provider: inference
+        model: shikanime/mesh-auto
       - provider: inference
         model: shikanime/pro-auto
       - provider: inference
