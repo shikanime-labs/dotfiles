@@ -4,6 +4,17 @@ Shikanime personal dotfiles, managed by Ansible. (Note: this repo is NOT the
 Nix `home/`+`hosts/` project — and the former chezmoi layout was removed in
 favor of the Ansible layout below.)
 
+## Skills
+
+How to do the work in this repository is in `.agents/skills/`. Claude Code finds
+the same files through the `.claude/skills` link. Load
+`dotfiles-change` first.
+
+Workflows that are the same in every repository, such as commits, pull requests
+and reviews, are in `shikanime-labs/skills`. When you learn something that the
+next person or agent needs here, add it to the matching skill in the same pull
+request.
+
 ## Structure
 
 - `inventory/hosts.yaml` — workstations grouped by OS (darwin/linux/windows)
