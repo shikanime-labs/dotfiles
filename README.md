@@ -68,7 +68,7 @@ This repository installs none of them. They live in
 <https://github.com/shikanime-labs/skills>. The main agent installs and updates
 its own copies of the skills with the `sks-curate` skill, and the profiles read
 them from a checkout at `~/skills`. A new host needs that clone, the profiles,
-the plugins and one resync with `sks-curate`:
+the plugins and one run of the skill's resync step:
 
 ```sh
 git clone https://github.com/shikanime-labs/skills ~/skills
@@ -88,8 +88,9 @@ hermes -p orchestrator plugins install advanced-delegation --no-enable --yes-dep
 hermes -p reviewer plugins install hermes-security --no-enable --yes-deps
 mkdir -p ~/.hermes/skills
 cp -r ~/skills/skills/autonomous-ai-agents/sks-curate ~/.hermes/skills/
-hermes chat -q "Follow references/hermes-resync.md of sks-curate on this \
-host only, and install every catalog skill in the main home"
+hermes chat -q "Run the resync step of references/whole-catalog.md in \
+sks-curate on this host only, plugins included, and install every catalog \
+skill in the main home"
 ```
 
 The shared config and the profiles enable `honcho`, and Hermes looks for it in
